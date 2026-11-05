@@ -4403,7 +4403,7 @@
   }
 
   .services-page .services-page-heading h1 {
-    font-size: 44px;
+    font-size: 30px;
   }
 
   .home-products-title h2 {
@@ -6241,7 +6241,11 @@
 
   .about-page h1.chakra-heading,
   .about-page .about-page-title {
-    font-size: 44px;
+    font-family: Inter, "Segoe UI", sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
   }
 
   .about-page h2.chakra-heading {
@@ -6451,6 +6455,10 @@
     padding-bottom: 18px;
   }
 
+  .water-home .home-hero-title {
+    font-size: 30px;
+  }
+
   .water-home .home-hero-content > .home-eyebrow {
     font-size: 12px;
   }
@@ -6643,5 +6651,56 @@
 
   .home-spare-part-image img {
     min-height: 88px;
+  }
+}
+
+@media (max-width: 360px) {
+  .home-header,
+  .home-header.is-scrolled {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .home-header .home-header-actions {
+    flex-shrink: 0;
+    gap: 4px;
+  }
+
+  .home-header .home-switch-solar {
+    min-height: 30px;
+    padding-right: 7px;
+    padding-left: 7px;
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 360px) {
+  .water-home .home-footer::after {
+    right: 0;
+    left: 0;
+  }
+
+  .water-home .home-footer-trust {
+    gap: 4px;
+  }
+
+  .water-home .home-footer-trust > span {
+    gap: 4px;
+  }
+
+  .water-home .home-footer-trust > span + span {
+    padding-left: 5px;
+  }
+
+  .water-home .home-footer-trust > span > svg {
+    width: 24px;
+    height: 24px;
+    padding: 5px;
+    font-size: 12px;
+  }
+
+  .water-home .home-footer-trust b,
+  .water-home .home-footer-trust small {
+    font-size: 9px;
   }
 }

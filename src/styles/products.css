@@ -252,7 +252,7 @@
   }
   .pr-hero-inner { width: 100%; text-align: center; }
   .pr-hero::after { background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.6) 55%, rgba(255, 255, 255, 0.05) 100%); }
-  .pr-hero h1 { font-size: 44px; }
+  .pr-hero h1 { font-size: 30px; }
   .pr-hero-text { max-width: 300px; margin: 0 auto; font-size: 12px; }
   .pr-eyebrow { font-size: 12px; }
 

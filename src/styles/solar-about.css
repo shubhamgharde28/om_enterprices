@@ -447,7 +447,7 @@
     min-width: 0;
     text-align: center;
   }
-  .solar-about-page-v2 .solar-about-hero-copy h1 { font-size: 44px; line-height: 1.15; margin-bottom: 12px; }
+  .solar-about-page-v2 .solar-about-hero-copy h1 { font-size: 30px; line-height: 1.15; letter-spacing: -0.035em; margin-bottom: 12px; }
   .solar-about-page-v2 .solar-about-hero-copy > p:not(.solar-eyebrow) { font-size: 16px; line-height: 1.6; margin-bottom: 18px; }
   .solar-about-page-v2 .solar-about-hero-actions {
     justify-content: center;

@@ -243,13 +243,13 @@
 }
 
 @media (max-width: 640px) {
-  .ct-hero { min-height: 0; padding: 28px 18px 28px; }
+  .ct-hero { min-height: 0; justify-content: center; padding: 28px 18px 28px; text-align: center; }
   .ct-hero::after { background: linear-gradient(90deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.8) 55%, rgba(255, 255, 255, 0.1) 100%); }
   .ct-hero-visual img { object-position: 78% 50%; }
-  .ct-hero-copy { max-width: 70%; }
-  .ct-hero-title { font-size: 44px; }
-  .ct-hero-text { font-size: 12px; margin-bottom: 14px; }
-  .ct-hero-buttons { gap: 8px; }
+  .ct-hero-copy { width: 100%; max-width: 560px; }
+  .ct-hero-title { font-size: 30px; }
+  .ct-hero-text { margin-right: auto; margin-bottom: 14px; margin-left: auto; font-size: 12px; }
+  .ct-hero-buttons { justify-content: center; gap: 8px; }
   .ct-hero-buttons .ct-btn { height: 32px; padding: 0 14px; font-size: 11px; }
 
   .home-contact-page .ct-container { width: calc(100% - 28px); padding: 14px 0 28px; }
