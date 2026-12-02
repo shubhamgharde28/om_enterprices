@@ -6704,3 +6704,94 @@
     font-size: 9px;
   }
 }
+
+@media (max-width: 820px) {
+  .water-home .home-product-carousel-previous {
+    left: 8px;
+  }
+
+  .water-home .home-product-carousel-next {
+    right: 8px;
+  }
+
+  .water-home .home-footer::after {
+    right: 0;
+    left: 0;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 820px) {
+  .water-home .home-service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .water-home .home-service-card {
+    min-height: 160px;
+    padding: 20px;
+  }
+}
+
+@media (max-width: 360px) {
+  .water-home .home-service-showcase-copy h3 {
+    font-size: 12px;
+  }
+
+  .water-home .home-service-showcase-copy > p {
+    font-size: 10px;
+  }
+
+  .water-home .home-cta-section h2 {
+    font-size: 13px;
+  }
+
+  .water-home .home-cta-section p {
+    font-size: 11px;
+  }
+}
+
+.home-product-data-state {
+  display: flex;
+  min-height: 340px;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 auto;
+  padding: 24px;
+  border: 1px solid #e4eff6;
+  border-radius: 18px;
+  color: #667f99;
+  background: #f7fbfe;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.home-product-loader {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  border: 2px solid #cfe4f2;
+  border-top-color: #2187d0;
+  border-radius: 50%;
+  animation: home-product-spin 700ms linear infinite;
+}
+
+@keyframes home-product-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 820px) {
+  .home-product-data-state {
+    min-height: 440px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-product-loader {
+    animation: none;
+  }
+}

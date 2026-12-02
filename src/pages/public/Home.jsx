@@ -69,6 +69,7 @@ function Home() {
   const [activeProductIndex, setActiveProductIndex] = useState(0)
   const [activeTestimonialIndex, setActiveTestimonialIndex] = useState(0)
   const [isTestimonialPaused, setIsTestimonialPaused] = useState(false)
+  const [productLoadState, setProductLoadState] = useState('loading')
   const productItems = useSelector((state) => state.products.items)
   const serviceItems = useSelector((state) => state.services.items)
   const websiteContent = useSelector((state) => state.ui.websiteContent)
@@ -108,10 +109,16 @@ function Home() {
     let active = true
     fetchProducts()
       .then((rows) => {
-        if (active) dispatch(setProducts(rows))
+        if (active) {
+          dispatch(setProducts(rows))
+          setProductLoadState('ready')
+        }
       })
       .catch((error) => {
-        if (active) console.error('Unable to load products:', error)
+        if (active) {
+          console.error('Unable to load products:', error)
+          setProductLoadState('error')
+        }
       })
 
     return () => {
@@ -270,7 +277,12 @@ function Home() {
                 ))}
               </div>
             </div>
-            {currentProduct && (
+            {productLoadState !== 'ready' ? (
+              <div className="home-product-data-state" role="status" aria-live="polite">
+                {productLoadState === 'loading' && <span className="home-product-loader" aria-hidden="true" />}
+                {productLoadState === 'loading' ? 'Loading products...' : 'Products are temporarily unavailable.'}
+              </div>
+            ) : currentProduct ? (
               <>
                 <div className="home-product-carousel">
                   {previousProduct && (
@@ -353,11 +365,15 @@ function Home() {
                   </div>
                 )}
               </>
+            ) : (
+              <div className="home-product-data-state" role="status">
+                No products are available right now.
+              </div>
             )}
           </div>
         </section>
 
-        {spareParts.length > 0 && (
+        {productLoadState === 'ready' && spareParts.length > 0 && (
           <section className="home-spare-parts" aria-labelledby="home-spare-parts-title">
             <div className="home-section">
               <div className="home-spare-parts-heading">
@@ -392,7 +408,7 @@ function Home() {
           </section>
         )}
 
-        {featuredProduct && (
+        {productLoadState === 'ready' && featuredProduct && (
           <section className="home-section home-featured">
             <div className="home-featured-copy">
               <p className="home-eyebrow">Featured product</p>
